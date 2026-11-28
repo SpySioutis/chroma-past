@@ -38,11 +38,13 @@ jobs:
       - name: Build backend + frontend + electron
         run: npm run build:all
 
-      - name: Python smoke test (no models needed for import check)
+      - name: Python smoke test (torch CPU + vendored ddcolor import)
         run: |
           python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
           python -m pip install opencv-python-headless numpy
-          python -c "import sys; sys.path.insert(0, 'backend/src/_vendor'); from ddcolor import DDColor; print('vendor import OK')"
+          python -c "import torch; print('torch', torch.__version__)"
+          python -c "import sys; sys.path.insert(0, 'backend/src/_vendor'); from ddcolor import DDColor, ColorizationPipeline; print('vendor import OK')"
 
       - name: Build Windows installer + portable
         run: npm run dist:win
