@@ -13,6 +13,7 @@ permissions:
 jobs:
   build-win:
     runs-on: windows-latest
+    timeout-minutes: 50 # fail fast instead of hanging for hours on a stuck NSIS step
     steps:
       - name: Checkout
         uses: actions/checkout@v4

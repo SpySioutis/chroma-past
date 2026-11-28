@@ -38,6 +38,8 @@ nsis:
   shortcutName: ChromaPast
   uninstallDisplayName: ChromaPast
   deleteAppDataOnUninstall: false # keep downloaded AI models (~1GB)
+  differentialPackage: false # skip blockmap/delta step (no auto-update configured)
+  compression: normal # "maximum" is much slower on CI for little size gain
   artifactName: ${productName}-Setup-${version}.${ext}
 portable:
   artifactName: ${productName}-Portable-${version}.${ext}
