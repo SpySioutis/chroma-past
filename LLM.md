@@ -135,3 +135,29 @@ curl -s localhost:3001/api/health
 - Historically-plausible but unverifiable hues on 1920s clothing (e.g. brick-red garments are common in traditional costumes — kept vivid deliberately).
 - DDColor CPU latency ~6–15s/image; needs ~4GB free RAM (450M-param model).
 - ECCV16 fallback is muted on old photos (2016 model, ImageNet domain) — better than nothing, badge shows when active.
+
+## 12. Desktop packaging (Windows .exe) & releases
+
+- `electron/main.ts` (CommonJS, compiled to `electron/dist/`): splash window →
+  first-run setup (find Python 3 incl. Windows `py` launcher → ensurepip → torch
+  CPU + `requirements.txt` → size-validated model downloads into
+  `%APPDATA%/ChromaPast/models`) → spawn backend via Electron-as-Node
+  (`ELECTRON_RUN_AS_NODE=1` + `PORT` from free-port probe, `MODELS_DIR`,
+  `FRONTEND_DIR`, `COLORIZE_PY` env) → poll `/api/health` → open app window.
+  Backend child is killed on quit. Single-instance lock on. No preload script
+  (splash updates via `executeJavaScript`; app window loads the local http URL).
+- `electron-builder.yml`: `files` = electron main only (asar OK); **everything the
+  plain-node backend or python touches is in `extraResources` (unpacked)**:
+  `frontend/dist`, `backend/dist`, `backend/node_modules` (prod), `colorize.py`,
+  `_vendor`, `requirements.txt`. NSIS wizard (`oneClick: false`) + portable target;
+  `deleteAppDataOnUninstall: false` (keeps the ~1GB models).
+- Backend supports packaged mode via env: `FRONTEND_DIR` (serves built SPA +
+  SPA fallback route, API routes take precedence) and `COLORIZE_PY`.
+- `.github/workflows/release.yml`: on tag `v*`, `windows-latest` runner builds
+  (`build:all` = backend tsc + vite + electron tsc), smoke-tests the vendored
+  python import, runs `dist:win` (`--publish never`), uploads
+  `*Setup*.exe` + `*Portable*.exe` via `softprops/action-gh-release`.
+  Release flow: bump root `package.json` version → `git tag vX.Y.Z && git push origin vX.Y.Z`.
+- Root `package.json` holds the electron toolchain (`electron`, `electron-builder`,
+  `typescript`) + orchestration scripts (`install:all`, `build:*`, `dist:win`,
+  `start:electron` for dev via `electron .`).

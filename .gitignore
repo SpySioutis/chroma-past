@@ -1,5 +1,7 @@
 node_modules
 dist
+electron/dist/
+release/
 backend/models/*.caffemodel
 backend/models/*.prototxt
 backend/models/*.npy

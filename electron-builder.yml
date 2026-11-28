@@ -1,0 +1,42 @@
+# electron-builder config — builds the Windows installer from `npm run dist:win`.
+appId: com.chromapast.app
+productName: ChromaPast
+copyright: Copyright © ChromaPast
+directories:
+  output: release
+files:
+  - electron/dist/**/*
+  - package.json
+# Everything the plain-node backend needs must be UNPACKED (asar is unreadable
+# to spawned python/node without Electron's fs patches).
+extraResources:
+  - from: frontend/dist
+    to: frontend/dist
+  - from: backend/dist
+    to: backend/dist
+  - from: backend/node_modules
+    to: backend/node_modules
+  - from: backend/src/colorize.py
+    to: backend/src/colorize.py
+  - from: backend/src/_vendor
+    to: backend/src/_vendor
+  - from: backend/requirements.txt
+    to: backend/requirements.txt
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ChromaPast
+  uninstallDisplayName: ChromaPast
+  deleteAppDataOnUninstall: false # keep downloaded AI models (~1GB)
+  artifactName: ${productName}-Setup-${version}.${ext}
+portable:
+  artifactName: ${productName}-Portable-${version}.${ext}

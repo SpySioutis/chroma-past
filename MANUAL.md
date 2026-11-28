@@ -16,6 +16,11 @@ macOS: double-click `start.command` (first time: right-click → Open).
 On first run it auto-downloads Python packages + AI models (~1.2GB, one time).
 Then open: **http://localhost:5173**
 
+> **Prefer a real program?** Download `ChromaPast-Setup-<version>.exe` from the
+> [**Releases page**](https://github.com/SpySioutis/chroma-past/releases), run the
+> install wizard, and launch ChromaPast from the Start menu / desktop shortcut.
+> First launch downloads AI models (~1.2GB, one time), then the app opens in its own window.
+
 ### 2. Step-by-step usage
 
 1. **Add an image** in any of 3 ways:
@@ -115,6 +120,12 @@ Everything runs locally — no image ever leaves your computer.
 
 Την πρώτη φορά κατεβάζει αυτόματα Python πακέτα + AI μοντέλα (~1.2GB, μία φορά).
 Μετά ανοίγεις: **http://localhost:5173**
+
+> **Προτιμάς κανονικό πρόγραμμα;** Κατέβασε το `ChromaPast-Setup-<version>.exe` από τη
+> σελίδα [**Releases**](https://github.com/SpySioutis/chroma-past/releases), τρέξε τον
+> οδηγό εγκατάστασης και άνοιξε το ChromaPast από το μενού Έναρξη / συντόμευση.
+> Στο πρώτο άνοιγμα κατεβαίνουν τα AI μοντέλα (~1.2GB, μία φορά), και μετά η εφαρμογή
+> ανοίγει στο δικό της παράθυρο.
 
 ### 2. Χρήση βήμα-βήμα
 

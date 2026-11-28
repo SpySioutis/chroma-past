@@ -77,10 +77,11 @@ function runColorize(inputPath: string, outputPath: string, saturation: number, 
   // In dev (tsx): __dirname = .../backend/src -> ./colorize.py
   // In prod: __dirname = .../backend/dist -> ../src/colorize.py fallback + ./colorize.py
   const candidates = [
+    process.env.COLORIZE_PY ? path.resolve(process.env.COLORIZE_PY) : "",
     path.join(__dirname, "colorize.py"),
     path.join(process.cwd(), "src", "colorize.py"),
     path.join(process.cwd(), "dist", "colorize.py"),
-  ];
+  ].filter(Boolean);
   const script = candidates.find((p) => fs.existsSync(p));
   if (!script) throw new Error(MSG[lang].noScript);
 
@@ -151,6 +152,15 @@ app.post("/api/colorize", upload.single("image"), async (req, res) => {
     }
   }
 });
+
+// In packaged desktop mode the backend also serves the built frontend.
+const FRONTEND_DIR = process.env.FRONTEND_DIR ? path.resolve(process.env.FRONTEND_DIR) : "";
+if (FRONTEND_DIR && fs.existsSync(path.join(FRONTEND_DIR, "index.html"))) {
+  app.use(express.static(FRONTEND_DIR, { maxAge: "1h" }));
+  app.get(/^(?!\/api\/).*/, (_req, res) => {
+    res.sendFile(path.join(FRONTEND_DIR, "index.html"));
+  });
+}
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 app.use((err: any, req: any, res: any, _next: any) => {

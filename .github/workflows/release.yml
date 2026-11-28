@@ -1,0 +1,56 @@
+# Builds the Windows installer (.exe) and attaches it to a GitHub Release.
+# Trigger: push a tag like v1.0.0  →  git tag v1.0.0 && git push origin v1.0.0
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-win:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Python (for colorize.py smoke test)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install root (electron + builder)
+        run: npm install --no-audit --no-fund
+
+      - name: Install backend + frontend deps
+        run: |
+          npm --prefix backend install --no-audit --no-fund
+          npm --prefix frontend install --no-audit --no-fund
+
+      - name: Build backend + frontend + electron
+        run: npm run build:all
+
+      - name: Python smoke test (no models needed for import check)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install opencv-python-headless numpy
+          python -c "import sys; sys.path.insert(0, 'backend/src/_vendor'); from ddcolor import DDColor; print('vendor import OK')"
+
+      - name: Build Windows installer + portable
+        run: npm run dist:win
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*Setup*.exe
+            release/*Portable*.exe
+          generate_release_notes: true

@@ -24,6 +24,18 @@ API messages follow `?lang=en|el` (default `el`).
 
 Then open: **http://localhost:5173**
 
+### 🖥️ Desktop app (Windows .exe installer)
+
+No dev setup needed — grab the installer from the
+[**Releases page**](https://github.com/SpySioutis/chroma-past/releases):
+`ChromaPast-Setup-<version>.exe` (installer wizard) or `ChromaPast-Portable-<version>.exe`
+(no install, just run). On first launch the app installs Python packages and downloads
+the AI models itself (~1.2GB, one time), then opens ChromaPast in its own window.
+
+To make a new release (maintainers): bump `version` in the root `package.json`,
+then `git tag vX.Y.Z && git push origin vX.Y.Z` — GitHub Actions builds the
+`.exe` files on Windows and attaches them to the release automatically.
+
 - Paste with **Ctrl+V** anywhere on the page, click to pick a file, or drag & drop.
 - Hit **"🎨 Colorize it!"**.
 - Download the result with **"⬇️ Download colorized"**.
@@ -102,6 +114,19 @@ Fallback: ελαφρύ ECCV16/ONNX αν λείπει το DDColor.
 | macOS | διπλό κλικ στο `start.command` (πρώτη φορά: δεξί κλικ → Open) |
 
 Μετά άνοιξε: **http://localhost:5173**
+
+### 🖥️ Desktop app (Windows .exe installer)
+
+Χωρίς dev setup — κατέβασε το installer από τη σελίδα
+[**Releases**](https://github.com/SpySioutis/chroma-past/releases):
+`ChromaPast-Setup-<version>.exe` (οδηγός εγκατάστασης) ή `ChromaPast-Portable-<version>.exe`
+(χωρίς εγκατάσταση, απλά τρέχει). Στο πρώτο άνοιγμα η εφαρμογή εγκαθιστά μόνη της
+τα Python πακέτα και κατεβάζει τα AI μοντέλα (~1.2GB, μία φορά), και μετά ανοίγει
+το ChromaPast στο δικό του παράθυρο.
+
+Για νέο release (maintainers): ανέβασε το `version` στο root `package.json`,
+μετά `git tag vX.Y.Z && git push origin vX.Y.Z` — τα GitHub Actions χτίζουν τα
+`.exe` σε Windows και τα ανεβάζουν στο release αυτόματα.
 
 - Κάνε **Ctrl+V** οπουδήποτε στη σελίδα, κλικ για επιλογή αρχείου, ή drag & drop.
 - Πάτα **«🎨 Χρωμάτισέ το!»**.
