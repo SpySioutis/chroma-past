@@ -103,6 +103,7 @@ Building/roof edges are not touched.
 | Backend won't start / Node error | The script auto-picks Node 18+. If it persists: `nvm install 22 && nvm alias default 22` |
 | Result almost gray | Make sure the badge says DDColor (not ECCV16) and ✨ is ON |
 | Very slow (>30s) | Normal on weak CPUs — DDColor full takes ~6–15s. Close heavy programs |
+| SmartScreen warning on install | Normal for unsigned apps — click “More info” → “Run anyway” |
 
 Everything runs locally — no image ever leaves your computer.
 
@@ -209,5 +210,6 @@ Everything runs locally — no image ever leaves your computer.
 | Το backend δεν ξεκινά / σφάλμα Node | Το script διαλέγει αυτόματα Node 18+. Αν επιμένει: `nvm install 22 && nvm alias default 22` |
 | Αποτέλεσμα σχεδόν γκρι | Σιγουρέψου ότι το badge λέει DDColor (όχι ECCV16) και ότι το ✨ είναι ΟΝ |
 | Πολύ αργό (>30″) | Φυσιολογικό σε αδύναμο CPU — το DDColor full θέλει ~6–15″. Κλείσε βαριά προγράμματα |
+| Προειδοποίηση SmartScreen στην εγκατάσταση | Φυσιολογικό για unsigned apps — «Περισσότερες πληροφορίες» → «Εκτέλεση» |
 
 Όλα τρέχουν τοπικά — καμία εικόνα δεν φεύγει από τον υπολογιστή σου.

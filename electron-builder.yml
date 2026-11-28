@@ -23,6 +23,7 @@ extraResources:
   - from: backend/requirements.txt
     to: backend/requirements.txt
 win:
+  icon: assets/icon.ico
   target:
     - target: nsis
       arch: [x64]

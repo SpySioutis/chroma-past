@@ -38,6 +38,12 @@ jobs:
       - name: Build backend + frontend + electron
         run: npm run build:all
 
+      - name: Prune backend dev deps (smaller installer)
+        run: npm --prefix backend prune --omit=dev
+
+      - name: Speed up Windows build (Defender exclusions)
+        run: Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:TEMP
+
       - name: Python smoke test (torch CPU + vendored ddcolor import)
         run: |
           python -m pip install --upgrade pip
