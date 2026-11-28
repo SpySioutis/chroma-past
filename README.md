@@ -1,0 +1,152 @@
+# ChromaPast — bring old black & white photos back to life 🎞️➡️🎨
+
+> 🇬🇧 English first — 🇬🇷 τα Ελληνικά ακολουθούν παρακάτω.
+
+## English
+
+A simple **Vue 3 + TypeScript** app (frontend) + **Express + TypeScript** (backend).
+**Paste (Ctrl+V)** a black & white photo and get it back in color with
+**DDColor** (ICCV 2023, state-of-the-art for historical photos — runs locally, no API keys).
+Falls back to lightweight ECCV16/ONNX if DDColor is missing.
+
+The UI is bilingual: **ΕΛ / EN** toggle in the header (persisted in localStorage).
+API messages follow `?lang=en|el` (default `el`).
+
+📖 User guide with examples: [MANUAL.md](MANUAL.md) · 🤖 Technical briefing for LLMs: [LLM.md](LLM.md)
+
+### Quick start
+
+```bash
+./start.sh
+```
+
+Then open: **http://localhost:5173**
+
+- Paste with **Ctrl+V** anywhere on the page, click to pick a file, or drag & drop.
+- Hit **"🎨 Colorize it!"**.
+- Download the result with **"⬇️ Download colorized"**.
+
+### Layout
+
+```
+chroma-past/
+├── start.sh               # does everything: deps + models + launch
+├── MANUAL.md              # user guide with example images
+├── LLM.md                 # full technical briefing for LLMs/agents
+├── docs/images/           # before/after examples for the MANUAL
+├── frontend/              # Vue 3 + TS + Vite (port 5173)
+│   └── src/App.vue        # paste / drop / preview / colorize UI (EL/EN)
+└── backend/               # Express + TS (port 3001)
+    ├── src/index.ts       # POST /api/colorize → {image, engine}, GET /api/health
+    ├── src/colorize.py    # DDColor (torch) with ECCV16-ONNX fallback
+    ├── src/_vendor/       # ddcolor + minimal basicsr modules (no pip install basicsr)
+    └── models/            # auto-downloaded: ddcolor.pt (~912MB) + colorizer.onnx (~129MB)
+```
+
+### API
+
+- `GET /api/health` → `{ ok, modelsReady, engine: "ddcolor" | "eccv16" | "none" }`
+- `POST /api/colorize[?lang=en|el]` (multipart: `image`, plus optional `saturation` default 1.3,
+  `enhance` 0/1 default 1, `scratch` 0/1 default 1, `reds` 0.4–1.0 default 0.8)
+  → `{ image: "data:image/jpeg;base64,...", engine: "ddcolor" | "eccv16" }`
+
+### Manual run (without start.sh)
+
+```bash
+pip3 install -r backend/requirements.txt
+(cd backend && npm install && PORT=3001 npm run dev)
+(cd frontend && npm install && npm run dev)
+```
+
+### Notes
+
+- First run downloads: torch CPU (~200MB pip), `ddcolor.pt` (~912MB),
+  `colorizer.onnx` (~129MB fallback). Needs ~1.2GB free disk and ~4GB RAM for inference.
+- DDColor colorization takes ~6–15 seconds on CPU (depending on processor).
+- On by default: **✨ Old-photo enhance** (CLAHE contrast + yellow-cast/white-balance fix)
+  and **🩹 Scratches** (automatic inpainting of long thin scratches — bright, faint and dark ones:
+  Hough + photometric test + morphological tophat second pass. Only lines that stand out from
+  their background are touched; building edges stay intact).
+  Uncheck them for "plain" colorization.
+- Sliders: **Color intensity** (0–2.5, default 1.3) and **🔴 Reds** (0.4–1.0,
+  default 0.8 — tames neon reds like bright jackets/cheeks;
+  plus an automatic extreme-color limiter that leaves normal colors alone).
+- The UI shows which engine ran (🟢 DDColor / 🟡 ECCV16 fallback).
+  Seeing ECCV16 while expecting DDColor? Re-run `./start.sh` (downloads what's missing).
+- Everything runs locally — no image ever leaves your computer.
+
+---
+
+## Ελληνικά
+
+Απλή εφαρμογή **Vue 3 + TypeScript** (frontend) + **Express + TypeScript** (backend).
+Κάνεις **επικόλληση (Ctrl+V)** μιας ασπρόμαυρης εικόνας και σου επιστρέφει έγχρωμη
+με το **DDColor** (ICCV 2023, state-of-the-art για παλιές φωτογραφίες — τρέχει τοπικά, χωρίς API keys).
+Fallback: ελαφρύ ECCV16/ONNX αν λείπει το DDColor.
+
+Το UI είναι δίγλωσσο: διακόπτης **ΕΛ / EN** στην κεφαλίδα (αποθηκεύεται στο localStorage).
+Τα μηνύματα του API ακολουθούν το `?lang=en|el` (default `el`).
+
+📖 Οδηγός χρήσης με παραδείγματα: [MANUAL.md](MANUAL.md) · 🤖 Τεχνική περιγραφή για LLMs: [LLM.md](LLM.md)
+
+### Γρήγορη εκκίνηση
+
+```bash
+./start.sh
+```
+
+Μετά άνοιξε: **http://localhost:5173**
+
+- Κάνε **Ctrl+V** οπουδήποτε στη σελίδα, κλικ για επιλογή αρχείου, ή drag & drop.
+- Πάτα **«🎨 Χρωμάτισέ το!»**.
+- Κατέβασε το αποτέλεσμα με **«⬇️ Λήψη έγχρωμης»**.
+
+### Δομή
+
+```
+chroma-past/
+├── start.sh               # τα κάνει όλα: deps + μοντέλα + εκκίνηση
+├── MANUAL.md              # οδηγός χρήσης με παραδείγματα εικόνων
+├── LLM.md                 # πλήρης τεχνική περιγραφή για LLMs/agents
+├── docs/images/           # before/after παραδείγματα για το MANUAL
+├── frontend/              # Vue 3 + TS + Vite (port 5173)
+│   └── src/App.vue        # paste / drop / preview / colorize UI (ΕΛ/ΕΝ)
+└── backend/               # Express + TS (port 3001)
+    ├── src/index.ts       # POST /api/colorize → {image, engine}, GET /api/health
+    ├── src/colorize.py    # DDColor (torch) με ECCV16-ONNX fallback
+    ├── src/_vendor/       # ddcolor + βασικά basicsr modules (χωρίς pip install basicsr)
+    └── models/            # κατεβαίνουν αυτόματα: ddcolor.pt (~912MB) + colorizer.onnx (~129MB)
+```
+
+### API
+
+- `GET /api/health` → `{ ok, modelsReady, engine: "ddcolor" | "eccv16" | "none" }`
+- `POST /api/colorize[?lang=en|el]` (multipart: `image`, + προαιρετικά `saturation` default 1.3,
+  `enhance` 0/1 default 1, `scratch` 0/1 default 1, `reds` 0.4–1.0 default 0.8)
+  → `{ image: "data:image/jpeg;base64,...", engine: "ddcolor" | "eccv16" }`
+
+### Χειροκίνητα (χωρίς start.sh)
+
+```bash
+pip3 install -r backend/requirements.txt
+(cd backend && npm install && PORT=3001 npm run dev)
+(cd frontend && npm install && npm run dev)
+```
+
+### Σημειώσεις
+
+- Την πρώτη φορά το `start.sh` κατεβάζει: torch CPU (~200MB pip), `ddcolor.pt` (~912MB),
+  `colorizer.onnx` (~129MB fallback). Θέλει ~1.2GB ελεύθερο δίσκο και ~4GB RAM για το inference.
+- Ο χρωματισμός DDColor παίρνει ~6–15 δευτερόλεπτα σε CPU (ανάλογα τον επεξεργαστή).
+- Προεπιλεγμένα ΟN: **✨ Ενίσχυση παλιάς φωτογραφίας** (κοντράστ CLAHE + διόρθωση
+  κιτρινίλας/white-balance) και **🩹 Γρατζουνιές** (αυτόματο σβήσιμο μακριών λεπτών
+  γρατζουνιών — έντονων, αχνών και σκούρων: Hough με φωτομετρικό τεστ + μορφολογικό
+  tophat 2ο πέρασμα. Πειράζει μόνο γραμμές που ξεχωρίζουν από το φόντο τους, οι ακμές
+  κτιρίων μένουν άθικτες).
+  Κλείνουν από τα checkboxes αν θες «σκέτο» χρωματισμό.
+- Sliders: **Ένταση χρώματος** (0–2.5, default 1.3) και **🔴 Κόκκινα** (0.4–1.0,
+  default 0.8 — μαζεύει τα neon κόκκινα σαν φωτεινά μπουφάν/μάγουλα·
+  επιπλέον αυτόματος κόφτης ακραίων χρωμάτων που δεν αγγίζει τα φυσιολογικά).
+- Το UI δείχνει ποιο engine δούλεψε (🟢 DDColor / 🟡 ECCV16 fallback).
+  Αν δεις ECCV16 ενώ θες DDColor, τρέξε ξανά το `./start.sh` (κατεβάζει ό,τι λείπει).
+- Όλα τρέχουν τοπικά — καμία εικόνα δεν φεύγει από τον υπολογιστή σου.

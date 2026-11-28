@@ -1,0 +1,8 @@
+:root {
+  font-family: Inter, system-ui, Segoe UI, Roboto, sans-serif;
+  background: #0f1220;
+  color: #eef1ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { cursor: pointer; }

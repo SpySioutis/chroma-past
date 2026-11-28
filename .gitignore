@@ -1,0 +1,11 @@
+node_modules
+dist
+backend/models/*.caffemodel
+backend/models/*.prototxt
+backend/models/*.npy
+backend/models/*.onnx
+backend/models/*.pt
+backend/models/*.bin
+*.log
+__pycache__/
+*.pyc
