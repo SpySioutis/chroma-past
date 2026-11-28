@@ -16,9 +16,11 @@ API messages follow `?lang=en|el` (default `el`).
 
 ### Quick start
 
-```bash
-./start.sh
-```
+| OS | Launcher |
+|---|---|
+| Linux | `./start.sh` |
+| Windows | double-click `start.bat` |
+| macOS | double-click `start.command` (first time: right-click → Open) |
 
 Then open: **http://localhost:5173**
 
@@ -30,7 +32,9 @@ Then open: **http://localhost:5173**
 
 ```
 chroma-past/
-├── start.sh               # does everything: deps + models + launch
+├── start.sh               # does everything: deps + models + launch (Linux)
+├── start.bat              # same for Windows (double-click)
+├── start.command          # same for macOS (double-click; right-click → Open on first run)
 ├── MANUAL.md              # user guide with example images
 ├── LLM.md                 # full technical briefing for LLMs/agents
 ├── docs/images/           # before/after examples for the MANUAL
@@ -91,9 +95,11 @@ Fallback: ελαφρύ ECCV16/ONNX αν λείπει το DDColor.
 
 ### Γρήγορη εκκίνηση
 
-```bash
-./start.sh
-```
+| Λειτουργικό | Εκκίνηση |
+|---|---|
+| Linux | `./start.sh` |
+| Windows | διπλό κλικ στο `start.bat` |
+| macOS | διπλό κλικ στο `start.command` (πρώτη φορά: δεξί κλικ → Open) |
 
 Μετά άνοιξε: **http://localhost:5173**
 
@@ -105,7 +111,9 @@ Fallback: ελαφρύ ECCV16/ONNX αν λείπει το DDColor.
 
 ```
 chroma-past/
-├── start.sh               # τα κάνει όλα: deps + μοντέλα + εκκίνηση
+├── start.sh               # τα κάνει όλα: deps + μοντέλα + εκκίνηση (Linux)
+├── start.bat              # το ίδιο για Windows (διπλό κλικ)
+├── start.command          # το ίδιο για macOS (διπλό κλικ· πρώτη φορά δεξί κλικ → Open)
 ├── MANUAL.md              # οδηγός χρήσης με παραδείγματα εικόνων
 ├── LLM.md                 # πλήρης τεχνική περιγραφή για LLMs/agents
 ├── docs/images/           # before/after παραδείγματα για το MANUAL

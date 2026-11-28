@@ -10,9 +10,8 @@ and you download the result. The UI is bilingual (ΕΛ/EN toggle in the header).
 
 ### 1. Launch
 
-```bash
-./start.sh
-```
+Run the launcher for your OS — Linux: `./start.sh`, Windows: double-click `start.bat`,
+macOS: double-click `start.command` (first time: right-click → Open).
 
 On first run it auto-downloads Python packages + AI models (~1.2GB, one time).
 Then open: **http://localhost:5173**
@@ -111,9 +110,8 @@ Everything runs locally — no image ever leaves your computer.
 
 ### 1. Εκκίνηση
 
-```bash
-./start.sh
-```
+Τρέξε τον launcher του λειτουργικού σου — Linux: `./start.sh`, Windows: διπλό κλικ
+στο `start.bat`, macOS: διπλό κλικ στο `start.command` (πρώτη φορά: δεξί κλικ → Open).
 
 Την πρώτη φορά κατεβάζει αυτόματα Python πακέτα + AI μοντέλα (~1.2GB, μία φορά).
 Μετά ανοίγεις: **http://localhost:5173**

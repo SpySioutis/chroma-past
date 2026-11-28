@@ -30,7 +30,7 @@ Tagline: `ChromaPast — bring old black & white photos back to life 🎞️➡�
 
 ```
 chroma-past/
-├── start.sh                 # one-command setup+run (see §8)
+├── start.sh / start.bat / start.command  # one-command setup+run (Linux / Windows / macOS — see §8)
 ├── .nvmrc                   # "22"
 ├── README.md / MANUAL.md / LLM.md (this file)
 ├── docs/images/             # before/after examples used by MANUAL.md
@@ -97,13 +97,15 @@ Input is reduced to single-channel gray first (BGR→GRAY; alpha dropped).
 - `colorizer.onnx`: `https://storage.googleapis.com/ailia-models/colorization/colorizer.onnx` (129MB, ECCV16→ONNX used by official OpenCV 5 C++ sample). Output (1,2,256,256) = a,b directly.
 - `_vendor` sources: `https://github.com/piddnad/DDColor` (`ddcolor/model.py`, `basicsr/archs/ddcolor_arch_utils/*`, plus repo-local `pipeline.py` helper). `__init__.py` files for `basicsr*` are **minimal stubs** (upstream inits pull the-arch registry + heavy deps).
 
-## 8. `start.sh` behavior
+## 8. Launchers (`start.sh` / `start.bat` / `start.command`)
 
-1. Pick newest Node ≥18 from PATH + `~/.nvm/versions/node/*/bin/node`; abort with nvm instructions if none.
-2. `pip install torch` from PyTorch CPU index (if `import torch` fails), then `requirements.txt` (opencv, numpy).
-3. Download models with `curl -f` + **min-size validation** (deletes 404-stub files). DDColor first, ONNX fallback.
-4. `npm install` in backend & frontend.
-5. Launch backend (`tsx watch`), **poll `/api/health`** (not blind sleep); abort with log tail on failure. Launch frontend. Trap Ctrl+C kills both.
+All three do the same: Node ≥18 check → torch CPU + cv2/numpy → model downloads
+(`curl -f` + min-size validation) → `npm install` → backend launch + `/api/health`
+poll → frontend launch.
+
+- `start.sh` (Linux): auto-selects newest Node ≥18 incl. nvm dirs; torch from PyTorch CPU index; GNU `stat -c%s`, `seq`.
+- `start.bat` (Windows cmd): requires Node 18+ on PATH (no auto-switch); `py -3` launcher preferred, else `python`; torch from PyTorch CPU index; downloads via `curl.exe` with PowerShell `Invoke-WebRequest` fallback; backend runs in a separate (minimized) window via `start /d ... cmd /c`, frontend in the foreground window; health-poll loop with `timeout`; **not executed in CI here — reviewed by hand only**.
+- `start.command` (macOS): same flow as `start.sh` but BSD-compatible (`stat -f%z`, C-style loop); torch from **default PyPI** (the CPU index has no macOS wheels; PyPI torch ships CPU/MPS mac builds); must stay executable (`git update-index --chmod=+x`) for Finder double-click.
 
 ## 9. Dev workflows
 
