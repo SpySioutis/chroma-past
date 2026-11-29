@@ -13,7 +13,7 @@ permissions:
 jobs:
   build-win:
     runs-on: windows-latest
-    timeout-minutes: 50 # fail fast instead of hanging for hours on a stuck NSIS step
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,11 +22,24 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            frontend/package-lock.json
 
       - name: Setup Python (for colorize.py smoke test)
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Cache Electron Builder downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.LOCALAPPDATA }}\electron-builder\Cache
+          key: electron-builder-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install root (electron + builder)
         run: npm install --no-audit --no-fund
