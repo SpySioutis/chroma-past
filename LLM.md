@@ -14,6 +14,9 @@ inpainting) and color-fidelity guards, returns a JPEG. No cloud, no API keys.
 
 Tagline: `ChromaPast — bring old black & white photos back to life 🎞️➡️🎨`
 
+Project-authored code is MIT-licensed; see `LICENSE`. Vendored third-party
+code retains its own licenses; see `backend/src/_vendor/THIRD_PARTY_NOTICES.md`.
+
 ## 2. Tech stack
 
 | Part | Tech |
@@ -58,7 +61,9 @@ chroma-past/
 2. Click "Χρωμάτισέ το!" → `POST /api/colorize` multipart (`image`, `saturation`, `enhance`, `scratch`, `reds`).
 3. `index.ts`: multer memory storage (12MB limit, image MIME filter) → temp files
    (`os.tmpdir()/gray-<id>.png`, `color-<id>.jpg`) → spawns
-   `python3 src/colorize.py <in> <out> --models-dir <dir> --saturation <s> --enhance <0/1> --scratch <0/1> --reds <f>`.
+   `$COLORIZE_PYTHON src/colorize.py <in> <out> --models-dir <dir> --saturation <s> --enhance <0/1> --scratch <0/1> --reds <f>`.
+   The launchers set `COLORIZE_PYTHON` to the uv-managed environment; the backend
+   defaults to `python3` if it is unset.
 4. `colorize.py`: gray → [scratch inpaint] → [enhance] → engine inference → saturation → [`white_balance` if enhance] → `tame_extremes` → `tame_reds` → JPEG. Prints `ENGINE:<name>` + `OK -> path`. Exit codes: 0 ok, 1 error, **2 = models missing** (backend maps to user-friendly Greek error).
 5. Backend reads JPEG → `{ image: data:image/jpeg;base64,..., engine }`. Temp files deleted in `finally`.
 6. Frontend shows result + engine badge, offers download link.

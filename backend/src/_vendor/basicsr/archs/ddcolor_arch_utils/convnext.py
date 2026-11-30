@@ -3,7 +3,7 @@
 # All rights reserved.
 
 # This source code is licensed under the license found in the
-# LICENSE file in the root directory of this source tree.
+# LICENSE-CONVNEXT-MIT file in backend/src/_vendor.
 
 
 import torch

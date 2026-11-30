@@ -26,24 +26,27 @@ if %NODE_MAJOR% LSS 18 (
 )
 echo [ok] Node %NODE_VER%
 
-REM --- Python 3 (prefer the py launcher when present) ---
-where py >nul 2>&1
-if not errorlevel 1 (
-  set "PY=py -3"
-) else (
-  set "PY=python"
-)
-%PY% --version >nul 2>&1
+REM --- uv manages the Python environment and dependencies ---
+set "PATH=%PATH%;%USERPROFILE%\.local\bin"
+where uv >nul 2>&1
 if errorlevel 1 (
-  echo [ERROR] Install Python 3: https://www.python.org/downloads/
+  echo [ERROR] Install uv: https://docs.astral.sh/uv/getting-started/installation/
   exit /b 1
 )
 
 echo [1/4] Python deps (torch CPU, opencv, numpy)...
-%PY% -c "import torch" >nul 2>&1
+set "COLORIZE_PYTHON=%CD%\backend\.venv\Scripts\python.exe"
+if not exist "%COLORIZE_PYTHON%" (
+  uv venv --allow-existing backend\.venv
+  if errorlevel 1 (
+    echo [ERROR] Failed to create Python environment.
+    exit /b 1
+  )
+)
+"%COLORIZE_PYTHON%" -c "import torch" >nul 2>&1
 if errorlevel 1 (
   echo Downloading torch CPU (~200MB)...
-  %PY% -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+  uv pip install --python "%COLORIZE_PYTHON%" --index-url https://download.pytorch.org/whl/cpu torch
   if errorlevel 1 (
     echo [ERROR] torch install failed.
     exit /b 1
@@ -51,11 +54,11 @@ if errorlevel 1 (
 ) else (
   echo [ok] torch already installed
 )
-%PY% -c "import cv2, numpy" >nul 2>&1
+"%COLORIZE_PYTHON%" -c "import cv2, numpy" >nul 2>&1
 if errorlevel 1 (
-  %PY% -m pip install -r backend\requirements.txt
+  uv pip install --python "%COLORIZE_PYTHON%" -r backend\requirements.txt
   if errorlevel 1 (
-    echo [ERROR] pip install failed.
+    echo [ERROR] uv install failed.
     exit /b 1
   )
 ) else (
@@ -125,15 +128,15 @@ if %HAS_CURL%==1 (
 )
 
 echo.
-echo Ready!
-echo   Frontend: http://localhost:%FRONTEND_PORT%
+echo   Frontend: see the URL printed by Vite
 echo   Backend:  http://localhost:%BACKEND_PORT%/api/health
 echo   Paste a B^&W image with Ctrl+V (EN/^ΕΛ button switches language^)!
 echo   (Press Ctrl+C to stop the frontend; close the backend window to stop it.)
 pushd frontend
-call npm run dev -- --port %FRONTEND_PORT% --strictPort
+call npm run dev -- --port %FRONTEND_PORT%
+set "FRONTEND_EXIT=%ERRORLEVEL%"
 popd
-exit /b 0
+exit /b %FRONTEND_EXIT%
 
 REM ---------- :download url dest min_bytes ----------
 :download

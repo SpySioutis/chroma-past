@@ -38,22 +38,26 @@ if [ -z "$BEST_NODE" ]; then
 fi
 export PATH="$(dirname "$BEST_NODE"):$PATH"
 echo "   ✓ Node $($BEST_NODE -v) ($BEST_NODE)"
-command -v python3 >/dev/null || { echo "❌ Βάλε python3 πρώτα"; exit 1; }
+export PATH="$PATH:$HOME/.local/bin"
+command -v uv >/dev/null || { echo "❌ Χρειάζεσαι uv: https://docs.astral.sh/uv/getting-started/installation/"; exit 1; }
 
 # 1) Python deps (torch CPU για DDColor + opencv/numpy)
 echo "→ [1/4] Python deps (torch CPU, opencv, numpy)…"
-if python3 -c "import torch" 2>/dev/null; then
-  echo "   ✓ torch $(python3 -c "import torch; print(torch.__version__)") ήδη εγκατεστημένο"
+export COLORIZE_PYTHON="$PWD/backend/.venv/bin/python3"
+if [ ! -x "$COLORIZE_PYTHON" ]; then
+  echo "   Δημιουργία Python virtual environment στο backend/.venv…"
+  uv venv --allow-existing backend/.venv
+fi
+if "$COLORIZE_PYTHON" -c "import torch" 2>/dev/null; then
+  echo "   ✓ torch $("$COLORIZE_PYTHON" -c "import torch; print(torch.__version__)") ήδη εγκατεστημένο"
 else
   echo "   ⬇️  Εγκατάσταση torch (CPU, ~200MB)…"
-  pip3 install --break-system-packages --index-url https://download.pytorch.org/whl/cpu torch 2>/dev/null \
-    || pip3 install --index-url https://download.pytorch.org/whl/cpu torch
+  uv pip install --python "$COLORIZE_PYTHON" --index-url https://download.pytorch.org/whl/cpu torch
 fi
-if python3 -c "import cv2, numpy" 2>/dev/null; then
+if "$COLORIZE_PYTHON" -c "import cv2, numpy" 2>/dev/null; then
   echo "   ✓ cv2+numpy ήδη εγκατεστημένα"
 else
-  pip3 install --break-system-packages -r backend/requirements.txt 2>/dev/null \
-    || pip3 install -r backend/requirements.txt
+  uv pip install --python "$COLORIZE_PYTHON" -r backend/requirements.txt
 fi
 
 # 2) AI μοντέλα: DDColor full (προτεραιότητα, ~912MB) + ECCV16 ONNX fallback (~129MB)
@@ -96,10 +100,13 @@ echo "→ [4/4] Εκκίνηση…"
 cleanup() {
   echo ""
   echo "🛑 Σταμάτημα…"
-  kill $PID_BACKEND $PID_FRONTEND 2>/dev/null || true
-  exit 0
+  [ -z "$PID_BACKEND" ] || kill "$PID_BACKEND" 2>/dev/null || true
+  [ -z "$PID_FRONTEND" ] || kill "$PID_FRONTEND" 2>/dev/null || true
 }
-trap cleanup SIGINT SIGTERM
+PID_BACKEND=""
+PID_FRONTEND=""
+trap cleanup EXIT
+trap 'exit 130' SIGINT SIGTERM
 
 (cd backend && PORT=$BACKEND_PORT MODELS_DIR=./models npm run dev > /tmp/graytobackend.log 2>&1) &
 PID_BACKEND=$!
@@ -119,19 +126,16 @@ done
 if [ "$READY" -ne 1 ]; then
   echo "❌ Το backend δεν απάντησε στο /api/health. Log:"
   tail -30 /tmp/graytobackend.log || true
-  kill $PID_BACKEND 2>/dev/null || true
   exit 1
 fi
 echo "   ✓ Backend OK: $(curl -s http://localhost:$BACKEND_PORT/api/health)"
 
-(cd frontend && npm run dev -- --port $FRONTEND_PORT --strictPort) &
-PID_FRONTEND=$!
-
 echo ""
-echo "✅ Έτοιμο!"
-echo "   🖼️  Frontend: http://localhost:$FRONTEND_PORT"
+echo "   🖼️  Frontend: δες τη διεύθυνση που θα εμφανίσει το Vite"
 echo "   ⚙️  Backend:  http://localhost:$BACKEND_PORT/api/health"
 echo "   📋 Κάνε Ctrl+V μια ασπρόμαυρη εικόνα μέσα στη σελίδα!"
 echo "   (πάτα Ctrl+C για τερματισμό)"
 echo ""
-wait
+(cd frontend && npm run dev -- --port "$FRONTEND_PORT") &
+PID_FRONTEND=$!
+wait "$PID_FRONTEND"

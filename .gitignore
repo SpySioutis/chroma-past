@@ -1,4 +1,5 @@
 node_modules
+backend/.venv/
 dist
 electron/dist/
 release/

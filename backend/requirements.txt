@@ -1,5 +1,5 @@
 # Εγκατάσταση: ./start.sh  (βάζει torch CPU + τα υπόλοιπα αυτόματα)
-# Χειροκίνητα: pip install --index-url https://download.pytorch.org/whl/cpu torch
-#              pip install -r backend/requirements.txt
+# Χειροκίνητα: uv pip install --python backend/.venv/bin/python3 --index-url https://download.pytorch.org/whl/cpu torch
+#              uv pip install --python backend/.venv/bin/python3 -r backend/requirements.txt
 opencv-python-headless>=4.8.0
 numpy>=1.26.0

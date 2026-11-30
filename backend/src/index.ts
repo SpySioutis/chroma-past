@@ -86,7 +86,7 @@ function runColorize(inputPath: string, outputPath: string, saturation: number, 
   if (!script) throw new Error(MSG[lang].noScript);
 
   return new Promise((resolve, reject) => {
-    const py = spawn("python3", [
+    const py = spawn(process.env.COLORIZE_PYTHON || "python3", [
       script,
       inputPath,
       outputPath,

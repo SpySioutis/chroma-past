@@ -14,6 +14,10 @@ API messages follow `?lang=en|el` (default `el`).
 
 📖 User guide with examples: [MANUAL.md](MANUAL.md) · 🤖 Technical briefing for LLMs: [LLM.md](LLM.md)
 
+Project-authored code is licensed under the [MIT License](LICENSE).
+Vendored third-party code is subject to its own
+[licenses and notices](backend/src/_vendor/THIRD_PARTY_NOTICES.md).
+
 ### Quick start
 
 | OS | Launcher |
@@ -22,7 +26,12 @@ API messages follow `?lang=en|el` (default `el`).
 | Windows | double-click `start.bat` |
 | macOS | double-click `start.command` (first time: right-click → Open) |
 
-Then open: **http://localhost:5173**
+Open the frontend URL printed by Vite (normally **http://localhost:5173**).
+If that port is in use, Vite tries the next ports automatically.
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first.
+The launchers use it to create `backend/.venv` and install Python dependencies;
+the backend uses that same environment. uv can download Python if needed.
 
 ### 🖥️ Desktop app (Windows .exe installer)
 
@@ -69,10 +78,13 @@ chroma-past/
   `enhance` 0/1 default 1, `scratch` 0/1 default 1, `reds` 0.4–1.0 default 0.8)
   → `{ image: "data:image/jpeg;base64,...", engine: "ddcolor" | "eccv16" }`
 
-### Manual run (without start.sh)
+### Manual run on Linux (without start.sh)
 
 ```bash
-pip3 install -r backend/requirements.txt
+uv venv backend/.venv
+export COLORIZE_PYTHON="$PWD/backend/.venv/bin/python3"
+uv pip install --python "$COLORIZE_PYTHON" --index-url https://download.pytorch.org/whl/cpu torch
+uv pip install --python "$COLORIZE_PYTHON" -r backend/requirements.txt
 (cd backend && npm install && PORT=3001 npm run dev)
 (cd frontend && npm install && npm run dev)
 ```
@@ -108,6 +120,10 @@ Fallback: ελαφρύ ECCV16/ONNX αν λείπει το DDColor.
 
 📖 Οδηγός χρήσης με παραδείγματα: [MANUAL.md](MANUAL.md) · 🤖 Τεχνική περιγραφή για LLMs: [LLM.md](LLM.md)
 
+Ο κώδικας του project διατίθεται με την [άδεια MIT](LICENSE). Ο ενσωματωμένος
+κώδικας τρίτων διέπεται από τις δικές του
+[άδειες και σημειώσεις](backend/src/_vendor/THIRD_PARTY_NOTICES.md).
+
 ### Γρήγορη εκκίνηση
 
 | Λειτουργικό | Εκκίνηση |
@@ -116,7 +132,13 @@ Fallback: ελαφρύ ECCV16/ONNX αν λείπει το DDColor.
 | Windows | διπλό κλικ στο `start.bat` |
 | macOS | διπλό κλικ στο `start.command` (πρώτη φορά: δεξί κλικ → Open) |
 
-Μετά άνοιξε: **http://localhost:5173**
+Άνοιξε τη διεύθυνση που εμφανίζει το Vite (συνήθως **http://localhost:5173**).
+Αν η θύρα χρησιμοποιείται, το Vite δοκιμάζει αυτόματα τις επόμενες.
+
+Εγκατάστησε πρώτα το [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Οι launchers δημιουργούν με αυτό το `backend/.venv` και εγκαθιστούν τα Python
+dependencies, ενώ το backend χρησιμοποιεί το ίδιο περιβάλλον. Το uv μπορεί να
+κατεβάσει την Python αν χρειάζεται.
 
 ### 🖥️ Desktop app (Windows .exe installer)
 
@@ -164,10 +186,13 @@ chroma-past/
   `enhance` 0/1 default 1, `scratch` 0/1 default 1, `reds` 0.4–1.0 default 0.8)
   → `{ image: "data:image/jpeg;base64,...", engine: "ddcolor" | "eccv16" }`
 
-### Χειροκίνητα (χωρίς start.sh)
+### Χειροκίνητα στο Linux (χωρίς start.sh)
 
 ```bash
-pip3 install -r backend/requirements.txt
+uv venv backend/.venv
+export COLORIZE_PYTHON="$PWD/backend/.venv/bin/python3"
+uv pip install --python "$COLORIZE_PYTHON" --index-url https://download.pytorch.org/whl/cpu torch
+uv pip install --python "$COLORIZE_PYTHON" -r backend/requirements.txt
 (cd backend && npm install && PORT=3001 npm run dev)
 (cd frontend && npm install && npm run dev)
 ```

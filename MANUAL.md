@@ -14,7 +14,8 @@ Run the launcher for your OS — Linux: `./start.sh`, Windows: double-click `sta
 macOS: double-click `start.command` (first time: right-click → Open).
 
 On first run it auto-downloads Python packages + AI models (~1.2GB, one time).
-Then open: **http://localhost:5173**
+Open the frontend URL printed by Vite (normally **http://localhost:5173**;
+if occupied, Vite uses the next available port).
 
 > **Prefer a real program?** Download `ChromaPast-Setup-<version>.exe` from the
 > [**Releases page**](https://github.com/SpySioutis/chroma-past/releases), run the
@@ -120,7 +121,8 @@ Everything runs locally — no image ever leaves your computer.
 στο `start.bat`, macOS: διπλό κλικ στο `start.command` (πρώτη φορά: δεξί κλικ → Open).
 
 Την πρώτη φορά κατεβάζει αυτόματα Python πακέτα + AI μοντέλα (~1.2GB, μία φορά).
-Μετά ανοίγεις: **http://localhost:5173**
+Άνοιξε τη διεύθυνση που εμφανίζει το Vite (συνήθως **http://localhost:5173**·
+αν η θύρα χρησιμοποιείται, επιλέγεται η επόμενη διαθέσιμη).
 
 > **Προτιμάς κανονικό πρόγραμμα;** Κατέβασε το `ChromaPast-Setup-<version>.exe` από τη
 > σελίδα [**Releases**](https://github.com/SpySioutis/chroma-past/releases), τρέξε τον

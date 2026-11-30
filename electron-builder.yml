@@ -10,6 +10,8 @@ files:
 # Everything the plain-node backend needs must be UNPACKED (asar is unreadable
 # to spawned python/node without Electron's fs patches).
 extraResources:
+  - from: LICENSE
+    to: LICENSE
   - from: frontend/dist
     to: frontend/dist
   - from: backend/dist
